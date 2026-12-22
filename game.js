@@ -13,6 +13,7 @@ const COLORS = [
   '#e57373', // Z - red
   '#7986cb', // J - indigo
   '#ffb74d', // L - orange
+  '#90a4ae', // anillo 3x3 - gris
 ];
 
 const PIECES = [
@@ -24,9 +25,13 @@ const PIECES = [
   [[5,5,0],[0,5,5],[0,0,0]],                  // Z
   [[6,0,0],[6,6,6],[0,0,0]],                  // J
   [[0,0,7],[7,7,7],[0,0,0]],                  // L
+  [[8,8,8],[8,0,8],[8,8,8]],                  // anillo 3x3
 ];
 
 const LINE_SCORES = [0, 100, 300, 500, 800];
+const RING_TYPE = 8;
+const RING_CHANCE = 0.05; // 1 de cada 20
+const RING_BONUS = 20;    // se multiplica por el nivel
 
 const canvas = document.getElementById('board');
 const ctx = canvas.getContext('2d');
@@ -47,7 +52,7 @@ function createBoard() {
 }
 
 function randomPiece() {
-  const type = Math.floor(Math.random() * 7) + 1;
+  const type = Math.random() < RING_CHANCE ? RING_TYPE : Math.floor(Math.random() * 7) + 1;
   const shape = PIECES[type].map(row => [...row]);
   return { type, shape, x: Math.floor(COLS / 2) - Math.floor(shape[0].length / 2), y: 0 };
 }
@@ -137,6 +142,10 @@ function softDrop() {
 
 function lockPiece() {
   merge();
+  if (current.type === RING_TYPE) {
+    score += RING_BONUS * level; // nivel previo al borrado de líneas
+    updateHUD();
+  }
   clearLines();
   spawn();
 }
