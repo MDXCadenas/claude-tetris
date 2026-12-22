@@ -17,6 +17,7 @@ Implementación del clásico **Tetris** en JavaScript vanilla, usando HTML5 Canv
     - [Opción 1: abrir el archivo directamente](#opción-1-abrir-el-archivo-directamente)
     - [Opción 2: servidor local (recomendado)](#opción-2-servidor-local-recomendado)
   - [Controles](#controles)
+  - [Records](#records)
   - [Cómo funciona](#cómo-funciona)
     - [1. `index.html`](#1-indexhtml)
     - [2. `style.css`](#2-stylecss)
@@ -42,6 +43,8 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Sistema de puntuación** clásico de Tetris (100 / 300 / 500 / 800 multiplicado por nivel).
 - **Niveles** que aumentan cada 10 líneas y aceleran la caída.
 - **Pausa** y **Game Over** con opción de reinicio.
+- **Pantalla de inicio** con botón **Jugar**: la partida no arranca sola.
+- **Records locales**: top 5 con nombre, mejor combo y líneas máximas en una partida.
 
 ---
 
@@ -88,6 +91,15 @@ Después abre `http://localhost:8000` en el navegador.
 
 ---
 
+## Records
+
+- Se muestran en la pantalla de inicio y en el game over. Si la puntuación entra en el top 5, se resalta y se puede guardar con un nombre (máx. 12 caracteres); reiniciar sin guardar la descarta.
+- **Combo**: piezas seguidas que eliminan al menos una línea.
+- El mejor combo y las líneas máximas se actualizan en cada game over, aunque la puntuación no entre en el top.
+- Se guardan en `localStorage` (clave `tetris.records`). **Borrar records** elimina todo, previa confirmación.
+
+---
+
 ## Cómo funciona
 
 El juego se compone de tres archivos que cooperan:
@@ -99,6 +111,7 @@ Define la estructura visual:
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
 - Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Una pantalla de inicio (`#start-screen`) con los records y el botón **Jugar**.
 
 ### 2. `style.css`
 
@@ -121,6 +134,8 @@ Contiene toda la lógica del juego. A grandes rasgos:
 ### Flujo del juego
 
 ```
+Jugar / Reiniciar → startGame() → init()
+
 init()
   ├─ createBoard()                  → matriz vacía
   ├─ next = randomPiece()

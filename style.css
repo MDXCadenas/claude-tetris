@@ -165,3 +165,120 @@ kbd {
 #restart-btn:hover {
   background: #9bbdff;
 }
+
+/* ---- Records y pantalla de inicio ---- */
+#start-screen {
+  background: rgba(10, 10, 20, 0.88);
+}
+
+.records {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.records-list {
+  width: 100%;
+  list-style: none;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+
+.records-list li {
+  display: flex;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 3px;
+}
+
+.records-list .record-player {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.records-list .records-empty {
+  justify-content: center;
+  color: #888;
+}
+
+.records-list .record-current {
+  background: #ffd54f;
+  color: #0f0f17;
+  font-weight: 700;
+}
+
+.records-best {
+  font-size: 12px;
+  color: #aaa;
+}
+
+.records-reset {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.records-reset:hover {
+  color: #e57373;
+}
+
+.records-btn {
+  background: #7aa2f7;
+  color: #0f0f17;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.records-btn:hover {
+  background: #9bbdff;
+}
+
+#play-btn {
+  margin-top: 8px;
+  padding: 10px 28px;
+  letter-spacing: 1px;
+}
+
+.record-form {
+  width: 260px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.record-form[hidden] {
+  display: none;
+}
+
+.record-msg {
+  width: 100%;
+  color: #ffd54f;
+  font-weight: 700;
+}
+
+#record-name {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  color: #e0e0e0;
+  font: inherit;
+  font-size: 14px;
+  user-select: text;
+}
